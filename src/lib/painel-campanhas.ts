@@ -11,13 +11,16 @@ export const CONTA_GOOGLE_ADS = "233-955-5848";
 /**
  * Verba mensal atual e teto de CPC de cada campanha. Em 27/11/2026 Emergência
  * 24h e Clínica foram pausadas (verba 0) e os R$ 550 delas foram para Banho e
- * Tosa (+300) e Hotel e Creche (+250); o total segue em R$ 2.150/mês.
+ * Tosa (+300) e Hotel e Creche (+250). Em 03/12/2026 Castração foi pausada e
+ * os R$ 400 dela foram para Banho e Tosa; o total segue em R$ 2.150/mês.
+ * Banho e Tosa e Hotel e Creche estão em "Maximizar conversões" desde 03/12,
+ * sem teto de CPC (teto null).
  */
 export const CAMPANHAS = [
-  { id: "24292620651", nome: "Banho e Tosa", verba: 700, teto: 2.5 },
-  { id: "24298172315", nome: "Hotel e Creche", verba: 650, teto: 3.0 },
+  { id: "24292620651", nome: "Banho e Tosa", verba: 1100, teto: null },
+  { id: "24298172315", nome: "Hotel e Creche", verba: 650, teto: null },
   { id: "24298166369", nome: "Tartarectomia", verba: 400, teto: 3.5 },
-  { id: "24303893437", nome: "Castração", verba: 400, teto: 3.5 },
+  { id: "24303893437", nome: "Castração", verba: 0, teto: 3.5 },
   { id: "24298406528", nome: "Emergência 24h", verba: 0, teto: 4.0 },
   { id: "24303897328", nome: "Clínica, Consulta e Vacinas", verba: 0, teto: 2.5 },
 ] as const;
