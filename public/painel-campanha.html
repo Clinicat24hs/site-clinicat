@@ -266,13 +266,15 @@ tbody tr:last-child td { border-bottom: 0; }
             </div>
 
             <div class="fase">
-              <div class="fase-head"><b>Próximos passos</b><span class="pill warn">Aguardando aprovação</span></div>
+              <div class="fase-head"><b>Aplicado em 03/12 · lances, horários e Castração</b><span class="pill ok">✓ Aplicado</span></div>
               <ol start="5">
-                <li><b>Castração:</b> revisar anúncio e página. Se não melhorar em 2 semanas, é a próxima candidata a pausa.</li>
-                <li><b>Banho e Tosa e Hotel e Creche:</b> passar para “Maximizar conversões”, porque ainda perdem cerca de 60% das buscas por classificação.</li>
-                <li><b>Madrugada:</b> tirar o horário das 2h às 6h das 4 campanhas ativas.</li>
-                <li><b>Negativas:</b> aplicar as 21 pendentes das campanhas ativas.</li>
+                <li><b>Castração:</b> pausada depois de 1 contato em 13 dias. Os R$ 400 dela foram para <b>Banho e Tosa</b>, que passou a R$ 1.100/mês (R$ 36,18/dia).</li>
+                <li><b>Banho e Tosa e Hotel e Creche:</b> agora em “Maximizar conversões”, sem teto de CPC.</li>
+                <li><b>Madrugada:</b> Banho e Tosa, Hotel e Creche e Tartarectomia não veiculam mais das 2h às 6h.</li>
+                <li><b>Negativas:</b> 21 aplicadas (7 em Banho e Tosa, 3 em Hotel e Creche, 2 em Tartarectomia, 9 em Castração).</li>
+                <li><b>Revisão:</b> passou a ser semanal, às segundas.</li>
               </ol>
+              <p class="nota">Ficam ativas 3 campanhas: Banho e Tosa (R$ 1.100), Hotel e Creche (R$ 650) e Tartarectomia (R$ 400). Total segue em R$ 2.150/mês. Com a troca de lance, o custo pode oscilar nos primeiros 7 a 10 dias.</p>
             </div>
           </div>
 
@@ -939,9 +941,9 @@ tbody tr:last-child td { border-bottom: 0; }
     CAMPANHAS.forEach(function (c) {
       var a = agregar(linhas.filter(function (r) { return r.campaign_id === c.id; }));
       var previsto = diariaDe(c) * iv.dias, ritmo = previsto ? a.spend / previsto : 0;
-      var cpcAcima = a.cpc != null && a.cpc > c.teto + 0.005;
+      var cpcAcima = c.teto != null && a.cpc != null && a.cpc > c.teto + 0.005;
       corpo.appendChild(h("tr", {}, [
-        h("td", {}, [h("div", { class: "camp" }, [h("b", { text: c.nome }), h("small", { text: c.verba ? fmtBRL0.format(c.verba) + "/mês · teto " + fmtBRL.format(c.teto) + " por clique" : "sem verba (pausada)" })])]),
+        h("td", {}, [h("div", { class: "camp" }, [h("b", { text: c.nome }), h("small", { text: !c.verba ? "sem verba (pausada)" : fmtBRL0.format(c.verba) + "/mês · " + (c.teto == null ? "maximizar conversões" : "teto " + fmtBRL.format(c.teto) + " por clique") })])]),
         h("td", {}, [pillStatus(porId[c.id])]),
         h("td", {}, [pillLocal(porId[c.id])]),
         h("td", {}, [h("div", { class: "pace" }, [
